@@ -1590,14 +1590,18 @@ body.chat-open .topbar { right: var(--chat-w); }
 
     <!-- Import Race Logs Sub-View -->
     <div id="racingImportSubView" style="display: none;">
-      <div class="vault-field" style="max-width:520px;margin-bottom:18px;">
-  <label for="raceIdInput">Fetch a race from Torn by Race ID</label>
-  <div style="display:flex;gap:8px;">
-    <input id="raceIdInput" inputmode="numeric" placeholder="Race ID" style="flex:1;box-sizing:border-box;padding:11px 12px;font-size:16px;background:var(--bg-color);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;">
-    <button type="button" class="btn-submit" onclick="fetchRaceById()">Look up</button>
-  </div>
-</div>
-<div id="raceLookupOut" style="margin-bottom:18px;"></div>
+      <div id="recentRacesHost"></div>
+      <div id="raceLookupOut" style="margin-bottom:18px;"></div>
+      <details class="oc-details" style="margin-bottom:18px;">
+        <summary>Or look up a race by ID</summary>
+        <div class="vault-field" style="max-width:520px;margin:12px 0 6px;">
+          <label for="raceIdInput">Fetch a race from Torn by Race ID</label>
+          <div style="display:flex;gap:8px;">
+            <input id="raceIdInput" inputmode="numeric" placeholder="Race ID" style="flex:1;box-sizing:border-box;padding:11px 12px;font-size:16px;background:var(--bg-color);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;">
+            <button type="button" class="btn-submit" onclick="fetchRaceById()">Look up</button>
+          </div>
+        </div>
+      </details>
       <div class="race-input-container">
         <label for="raceTextInput">Paste Race Log Text:</label>
         <textarea id="raceTextInput" class="module-input" rows="6" placeholder="Paste full race log results here"></textarea>
@@ -2818,10 +2822,12 @@ function switchRacingSubTab(tabName) {
       if (importView) importView.style.display = 'none';
 
     } else if (tabName === 'import') {
+      if (typeof canImport_ === 'function' && !canImport_()) return;
       if (importBtn) importBtn.classList.add('active');
       if (leaderboardView) leaderboardView.style.display = 'none';
       if (archivesView) archivesView.style.display = 'none';
       if (importView) importView.style.display = 'block';
+      if (typeof ensureRaceListUi_ === 'function') ensureRaceListUi_();
     }
 }
 
@@ -4513,7 +4519,7 @@ function applyTabs(tabs) {
     b.style.display = (all || !key || tabs.indexOf(key) > -1) ? '' : 'none';
   });
 
-  ['subTabImportBtn', 'phSubImport'].forEach(function (id) {
+  ['subTabImportBtn', 'phSubImport', 'chainCompletedSubBtn'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.style.display = all ? '' : 'none';
   });
@@ -5798,6 +5804,7 @@ function importRaceFromTorn(id) {
         applyRacingYearFilter(selectedRacingYear);
       } catch (er) { console.warn(er); }
       if (msg) { msg.style.color = '#22c55e'; msg.textContent = '✅ Imported into the Race Log'; }
+      try { if (typeof loadRecentRaces === 'function') loadRecentRaces(); } catch (er) {}
     })
     .withFailureHandler(function (er) {
       if (btn) btn.disabled = false;
@@ -6385,28 +6392,42 @@ function loadYearView_(year) {
 ensureYearViewTab_();
 
 function ensureRaceListUi_() {
+  if (!canImport_()) return;
   if (document.getElementById('recentRacesBox')) return;
-  var inp = document.getElementById('raceIdInput'); if (!inp) return;
-  var field = inp.closest('.vault-field');
+  var host = document.getElementById('recentRacesHost');
   var box = document.createElement('div');
-  box.id = 'recentRacesBox'; box.style.marginBottom = '18px';
-  box.innerHTML = '<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;"><strong>Recent races</strong>' +
-    '<button type="button" class="btn-action" onclick="loadRecentRaces()">🔄 Reload</button></div><div id="recentRacesOut"></div>';
-  field.parentNode.insertBefore(box, field);
+  box.id = 'recentRacesBox';
+  box.className = 'po-wide po-tile';
+  box.style.marginBottom = '18px';
+  box.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">' +
+      '<h3 class="po-title" style="margin:0;">Previous races</h3>' +
+      '<button type="button" class="btn-action" onclick="loadRecentRaces()">🔄 Reload</button>' +
+    '</div>' +
+    '<div class="tile-sub" style="margin-bottom:10px;">Pick a finished race you joined to preview it, then import it into the Race Log.</div>' +
+    '<div id="recentRacesOut"></div>';
+  if (host) {
+    host.appendChild(box);
+  } else {
+    var inp = document.getElementById('raceIdInput'); if (!inp) return;
+    var field = inp.closest('.vault-field');
+    field.parentNode.insertBefore(box, field);
+  }
   loadRecentRaces();
 }
 
 function loadRecentRaces() {
+  if (!canImport_() || !SESSION.token) return;
   var out = document.getElementById('recentRacesOut'); if (!out) return;
-  out.innerHTML = '<div class="loading">Loading your recent races...</div>';
+  out.innerHTML = '<div class="loading">Loading your previous races...</div>';
   google.script.run
     .withSuccessHandler(function (list) {
       var e = escapeHtml;
-      if (!list || !list.length) { out.innerHTML = '<div class="tile-sub">No races found. Use the Race ID box below.</div>'; return; }
-      out.innerHTML = '<div class="ph-wrap" style="max-height:320px;"><table><thead><tr><th>Race ID</th><th>Title</th><th>Started</th><th>Drivers</th><th>Race Log</th><th></th></tr></thead><tbody>' +
+      if (!list || !list.length) { out.innerHTML = '<div class="tile-sub">No previous races found. Use the Race ID lookup below.</div>'; return; }
+      out.innerHTML = '<div class="ph-wrap" style="max-height:380px;"><table><thead><tr><th>Race ID</th><th>Title</th><th>Started</th><th>Drivers</th><th>Race Log</th><th></th></tr></thead><tbody>' +
         list.map(function (x) {
           return '<tr><td>' + e(x.id) + '</td><td>' + e(x.title) + '</td><td>' + e(fmtVal('start', x.start)) + '</td><td>' + x.drivers + '</td>' +
-            '<td>' + (x.imported ? '<span style="color:#22c55e;font-weight:700;">✅ Imported</span>' : '<span style="color:var(--text-muted);">Not imported</span>') + '</td>' +
+            '<td>' + (x.imported ? '<span style="color:#22c55e;font-weight:700;">✅ In Race Log</span>' : '<span style="color:var(--text-muted);">Not imported</span>') + '</td>' +
             '<td><button type="button" class="btn-action" onclick="pickRace(\'' + e(x.id) + '\')">Preview</button></td></tr>';
         }).join('') + '</tbody></table></div>';
     })
@@ -8410,7 +8431,9 @@ function ensureCompletedChainsUi_() {
   if (!arch || !view) return;
   var b = document.createElement('button');
   b.className = 'tab-btn'; b.id = 'chainCompletedSubBtn'; b.type = 'button';
-  b.textContent = 'Completed Chains';
+  b.setAttribute('data-full-only', '');
+  b.style.display = 'none';
+  b.textContent = 'Import Completed Chains';
   b.setAttribute('onclick', "switchChainSubTab('completed')");
   arch.parentNode.insertBefore(b, arch);
   var v = document.createElement('div');
@@ -8425,6 +8448,7 @@ ensureCompletedChainsUi_();
   var _s = switchChainSubTab;
   switchChainSubTab = function (key) {
     var v = document.getElementById('chainCompletedSubView'); if (v) v.style.display = 'none';
+    if (key === 'completed' && !canImport_()) return;
     _s(key);
     if (key === 'completed') {
       if (v) v.style.display = 'block';
@@ -8436,8 +8460,8 @@ ensureCompletedChainsUi_();
 
 function loadCompletedChains_(force) {
   var out = document.getElementById('completedChainsOut');
-  if (!out || !SESSION.token) return;
-  var draw = function (r) { out.innerHTML = flChainsHtml_(r).replace('Faction chains (last', 'Completed chains (last'); };
+  if (!out || !SESSION.token || !canImport_()) return;
+  var draw = function (r) { out.innerHTML = flChainsHtml_(r).replace('Faction chains (last', 'Import completed chains (last'); };
   if (!force && CCH.data && Date.now() - CCH.t < 120000) { draw(CCH.data); return; }
   out.innerHTML = '<div class="loading po-wide">Loading completed chains...</div>';
   gs_('getFactionChains', SESSION.token)
