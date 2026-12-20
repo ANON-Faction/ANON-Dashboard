@@ -1,4 +1,9 @@
-import type { ApiEnvelope } from './types';
+export interface ApiEnvelope<T = unknown> {
+  ok: boolean;
+  data?: T;
+  error?: string;
+  expired?: boolean;
+}
 
 const APPS_SCRIPT_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/;
 
