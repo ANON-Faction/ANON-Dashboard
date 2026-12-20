@@ -78,7 +78,16 @@ export async function callGasApi<T = unknown>(
   }
 
   if (!envelope || typeof envelope !== 'object' || !('ok' in envelope)) {
-    throw new ApiError('Unexpected response format from Apps Script. Check that ApiRouter.gs replaced doPost(e).');
+    const legacy = envelope as unknown as { success?: boolean; message?: string };
+    if (legacy && legacy.success === false && /unauthorized/i.test(String(legacy.message || ''))) {
+      throw new ApiError(
+        'Your /exec URL is still running the old doPost(e) (it returned {"success":false,"message":"Unauthorized"}). Delete doPost(e) from Code.gs (lines 2312–2325), keep ApiRouter.gs, then click Deploy → Manage deployments → Edit → Version: New version → Deploy.'
+      );
+    }
+    const preview = text.replace(/\s+/g, ' ').slice(0, 140);
+    throw new ApiError(
+      `Unexpected response from Apps Script (${preview || 'empty'}). Make sure ApiRouter.gs replaced doPost(e) in Code.gs and deploy a New version.`
+    );
   }
 
   if (!envelope.ok) {

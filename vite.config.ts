@@ -28,6 +28,29 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'write-runtime-config',
+        configureServer(server) {
+          server.middlewares.use('/runtime-config.js', (_req, res) => {
+            const raw = String(process.env.VITE_APPS_SCRIPT_URL || '').trim();
+            const safe = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(raw) ? raw : '';
+            res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+            res.end(`window.__ANON_APPS_SCRIPT_URL__ = ${JSON.stringify(safe)};\n`);
+          });
+        },
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) return;
+          const raw = String(process.env.VITE_APPS_SCRIPT_URL || '').trim();
+          const safe = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(raw) ? raw : '';
+          fs.writeFileSync(
+            path.join(distDir, 'runtime-config.js'),
+            `window.__ANON_APPS_SCRIPT_URL__ = ${JSON.stringify(safe)};\n`,
+            'utf-8'
+          );
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
