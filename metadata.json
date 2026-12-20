@@ -1,0 +1,6 @@
+{
+  "name": "ANON Dashboard",
+  "description": "Standalone faction dashboard connecting to a Google Sheets and Google Apps Script backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
