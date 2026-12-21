@@ -8001,7 +8001,7 @@ function loadRoleReview_(force, quiet) {
   if (!out || !SESSION.token) return;
   if (!force && RR.data && Date.now() - RR.t < 60000) { rrRender_(); return; }
   if (!quiet) out.innerHTML = '<div class="loading">Reading MemberActivity...</div>';
-  gs_('getRoleReview', SESSION.token)
+  gs_('getRoleReview', SESSION.token, !!force)
     .then(function (r) { RR.data = r; RR.t = Date.now(); rrRender_(); })
     .catch(function (er) { out.innerHTML = errBox_(er); });
 }

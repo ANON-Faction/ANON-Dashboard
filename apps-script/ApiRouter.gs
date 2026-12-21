@@ -120,7 +120,7 @@ var API_ALLOWLIST_ = {
   runLedgerSync: function (args, token) { return runLedgerSync(token); },
 
   // Role Review
-  getRoleReview: function (args, token) { return getRoleReview(token); },
+  getRoleReview: function (args, token) { return getRoleReview(token, args[0]); },
   setEoyMode: function (args, token) { return setEoyMode(token, args[0], args[1]); },
   setEoyPaid: function (args, token) { return setEoyPaid(token, args[0], args[1]); },
   postRoleChanges: function (args, token) { return postRoleChanges(token); },
