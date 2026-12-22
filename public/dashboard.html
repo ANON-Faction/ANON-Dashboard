@@ -1254,7 +1254,7 @@ body.chat-open .topbar { right: var(--chat-w); }
   <button type="button" class="nav-group-btn" onclick="toggleNavGroup(this)"><span>🏴 Faction</span><span class="chev">›</span></button>
   <div class="nav-sub">
     <button class="master-tab-btn" data-tab="factionLive" onclick="switchMasterSection('factionLive', this)">📡 Faction Live</button>
-    <button class="master-tab-btn" data-tab="chains" onclick="switchMasterSection('chains', this)">🔗 Chains</button>
+    <button class="master-tab-btn" data-tab="chains" onclick="switchMasterSection('chains', this)">🔗 Previous Chains</button>
     <button class="master-tab-btn" data-tab="races" onclick="switchMasterSection('races', this)">🏁 Races</button>
     <button class="master-tab-btn" data-tab="halloween" onclick="switchMasterSection('halloween', this)">🎃 Halloween</button>
   </div>
@@ -1456,7 +1456,7 @@ body.chat-open .topbar { right: var(--chat-w); }
 
 <!-- Section: Chains -->
 <div id="section-chains" class="master-section">
-  <header><h1>Faction Chains Management</h1></header>
+  <header><h1>Previous Chains</h1></header>
 
   <div id="chainTabContent" class="tab-view">
     <div class="nav-tabs" style="margin-bottom: 15px; border-bottom: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 5px; align-items: center;">
@@ -1464,17 +1464,8 @@ body.chat-open .topbar { right: var(--chat-w); }
       <button class="tab-btn active" id="chainActiveYearBtn" onclick="selectChainTab()">2026</button>
       <button class="tab-btn" id="chainOverallSubBtn" onclick="selectChainTab('overall')">All Chains</button>
 
-      <!-- Logs & Trackers -->
+      <!-- Logs -->
       <button class="tab-btn" id="chainArchiveSubBtn" onclick="switchChainSubTab('archives')">Chain Event Logs</button>
-      <button class="tab-btn" id="chainBonusTrackerSubBtn" onclick="switchChainSubTab('bonusTracker')">Bonus Overall Tracker</button>
-      
-      <!-- Grouped "Not Received" Milestones -->
-      <span style="color: var(--text-muted); font-size: 0.9em; margin-left: 5px; font-weight: 500;">Not Received:</span>
-      <button class="tab-btn" id="chainMissing500SubBtn" onclick="switchChainSubTab('missing500')">500th</button>
-      <button class="tab-btn" id="chainMissing1000SubBtn" onclick="switchChainSubTab('missing1000')">1,000th</button>
-      <button class="tab-btn" id="chainMissing2500SubBtn" onclick="switchChainSubTab('missing2500')">2,500th</button>
-      <button class="tab-btn" id="chainMissing5000SubBtn" onclick="switchChainSubTab('missing5000')">5,000th</button>
-      <button class="tab-btn" id="chainMissing10000SubBtn" onclick="switchChainSubTab('missing10000')">10,000th</button>
     </div>
 
     <div id="chainStatsSubView" style="display: block;">
@@ -1507,48 +1498,6 @@ body.chat-open .topbar { right: var(--chat-w); }
       </div>
       <div class="table-wrapper" style="margin-top: 15px;">
         <div id="selectedChainOutput" class="no-data">Select a chain report above to view detailed hits.</div>
-      </div>
-    </div>
-
-    <div id="chainBonusTrackerSubView" style="display: none;">
-      <div class="table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-top: 15px;">
-        <h3 style="margin-top: 0; color: var(--text-heading);">Bonus Overall Tracker</h3>
-        <div id="bonusTrackerOutput" style="color: var(--text-muted);">Tracker data will populate here...</div>
-      </div>
-    </div>
-
-    <div id="chainMissing500SubView" style="display: none;">
-      <div class="table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-top: 15px;">
-        <h3 style="margin-top: 0; color: var(--text-heading);">Chains Missing 500th Milestone</h3>
-        <div id="missing500Output" style="color: var(--text-muted);">Loading data...</div>
-      </div>
-    </div>
-
-    <div id="chainMissing1000SubView" style="display: none;">
-      <div class="table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-top: 15px;">
-        <h3 style="margin-top: 0; color: var(--text-heading);">Chains Missing 1,000th Milestone</h3>
-        <div id="missing1000Output" style="color: var(--text-muted);">Loading data...</div>
-      </div>
-    </div>
-
-    <div id="chainMissing2500SubView" style="display: none;">
-      <div class="table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-top: 15px;">
-        <h3 style="margin-top: 0; color: var(--text-heading);">Chains Missing 2,500th Milestone</h3>
-        <div id="missing2500Output" style="color: var(--text-muted);">Loading data...</div>
-      </div>
-    </div>
-
-    <div id="chainMissing5000SubView" style="display: none;">
-      <div class="table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-top: 15px;">
-        <h3 style="margin-top: 0; color: var(--text-heading);">Chains Missing 5,000th Milestone</h3>
-        <div id="missing5000Output" style="color: var(--text-muted);">Loading data...</div>
-      </div>
-    </div>
-
-    <div id="chainMissing10000SubView" style="display: none;">
-      <div class="table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; margin-top: 15px;">
-        <h3 style="margin-top: 0; color: var(--text-heading);">Chains Missing 10,000th Milestone</h3>
-        <div id="missing10000Output" style="color: var(--text-muted);">Loading data...</div>
       </div>
     </div>
   </div>
@@ -2287,12 +2236,6 @@ const ALL_CHAIN_SUB_BTNS = [
   'chainActiveYearBtn',
   'chainOverallSubBtn',
   'chainArchiveSubBtn',
-  'chainBonusTrackerSubBtn',
-  'chainMissing500SubBtn',
-  'chainMissing1000SubBtn',
-  'chainMissing2500SubBtn',
-  'chainMissing5000SubBtn',
-  'chainMissing10000SubBtn',
 ];
 
 // Helper to remove active styling from all sub-nav buttons
@@ -2303,11 +2246,10 @@ function clearAllChainTabButtons() {
   });
 }
 
-// Switches sub-views (Table stats, Archives, Tracker, Milestones, Import)
+// Switches sub-views (Table stats, Archives, Import)
 function switchChainSubTab(tabKey) {
   const subViews = [
-    'chainStatsSubView', 'chainArchiveSubView', 'chainBonusTrackerSubView', 
-    'chainMissing500SubView', 'chainMissing1000SubView', 'chainMissing2500SubView', 'chainMissing5000SubView', 'chainMissing10000SubView'
+    'chainStatsSubView', 'chainArchiveSubView'
   ];
 
   // Hide all sub-views
@@ -2332,16 +2274,6 @@ function switchChainSubTab(tabKey) {
   } else if (tabKey === 'archives') {
     document.getElementById('chainArchiveSubView').style.display = 'block';
     document.getElementById('chainArchiveSubBtn').classList.add('active');
-  } else if (tabKey === 'bonusTracker') {
-    document.getElementById('chainBonusTrackerSubView').style.display = 'block';
-    document.getElementById('chainBonusTrackerSubBtn').classList.add('active');
-  } else if (tabKey.startsWith('missing')) {
-    const milestoneVal = tabKey.replace('missing', '');
-    const missingView = document.getElementById('chainMissing' + milestoneVal + 'SubView');
-    const missingBtn = document.getElementById('chainMissing' + milestoneVal + 'SubBtn');
-    if (missingView) missingView.style.display = 'block';
-    if (missingBtn) missingBtn.classList.add('active');
-    populateMilestoneSubTab(milestoneVal);
   }
 }
 
@@ -4017,7 +3949,7 @@ let SESSION = { token: null, role: null, name: null, id: null };
 function loadAfterLogin() {
   var can = function (k) { return SESSION.tabs.indexOf('*') > -1 || SESSION.tabs.indexOf(k) > -1; };
   if (can('factionStocks'))   loadFactionStocksModule();
-  if (can('chains'))          fetchChainOverviewData();
+  if (can('chains') || can('factionLive')) fetchChainOverviewData();
   if (can('races'))           loadRacingLeaderboard();
   if (can('organisedCrimes')) initApp();
   if (can('pastYears')) {
@@ -8221,7 +8153,7 @@ function fsmRemove(row, member, stock) {
    ===================================================================== */
 
 /* ---------- tab names ---------- */
-FL_TABS = [['members', 'Members'], ['chain', 'Current Chain'], ['overview', 'Overview'], ['goal', 'Faction goal']];
+FL_TABS = [['members', 'Members'], ['chain', 'Chain Live'], ['bonuses', 'Bonus Tracker'], ['watch', 'Chain Watch'], ['schedule', 'Chain Schedule'], ['overview', 'Overview'], ['goal', 'Faction goal']];
 (function () { var t = document.getElementById('flTabs'); if (t) t.innerHTML = ''; })();
 
 (function () {
@@ -8583,11 +8515,7 @@ function curChainExtras_(r) {
     if (tab === 'chain' && r && !r.error) {
       try {
         var g = document.getElementById('factionLiveGrid');
-        if (g) {
-          g.insertAdjacentHTML('beforeend', curChainExtras_(r) + schHtml_());
-          schTick_();
-          SCH.tick = setInterval(schTick_, 1000);
-        }
+        if (g) g.insertAdjacentHTML('beforeend', curChainExtras_(r));
       } catch (er) { console.warn('chain extras', er); }
     }
   };
@@ -8757,11 +8685,6 @@ function cwMount_() {
 }
 
 (function () {
-  var _r = renderFl;
-  renderFl = function (tab, r) {
-    _r(tab, r);
-    if (tab === 'chain' && r && !r.error) { try { cwMount_(); } catch (er) { console.warn('chain watch', er); } }
-  };
   var _lo = logout;
   logout = function () { CW.data = null; CW.ack = false; CW.sig = ''; _lo(); };
 })();
@@ -8791,13 +8714,79 @@ chainAlertTile_ = function () {
     .getChainAlertSetting(SESSION.token);
 };
 
-/* chain watch now goes under the alerts tile, so the tile stays beside Chain Health */
+/* ===== Standalone Faction Live tabs: Bonus Tracker, Chain Watch, Chain Schedule ===== */
+var FL_BONUS_SUBS_ = [
+  ['bonusTracker', 'Bonus Overall Tracker'],
+  ['missing500', '500th'],
+  ['missing1000', '1,000th'],
+  ['missing2500', '2,500th'],
+  ['missing5000', '5,000th'],
+  ['missing10000', '10,000th']
+];
+var FL_BONUS_TITLES_ = {
+  bonusTracker: 'Bonus Overall Tracker',
+  missing500: 'Chains Missing 500th Milestone',
+  missing1000: 'Chains Missing 1,000th Milestone',
+  missing2500: 'Chains Missing 2,500th Milestone',
+  missing5000: 'Chains Missing 5,000th Milestone',
+  missing10000: 'Chains Missing 10,000th Milestone'
+};
+
+function flBonusSub(key) {
+  FL.bonusSub = key || 'bonusTracker';
+  flRenderBonusPanel_();
+}
+
+function flRenderBonusPanel_() {
+  var grid = document.getElementById('factionLiveGrid');
+  if (!grid || FL.tab !== 'bonuses') return;
+  var sub = FL.bonusSub || 'bonusTracker';
+  var pills = '<div class="pill-tabs" style="align-items:center;">' +
+    '<button type="button" class="pill' + (sub === 'bonusTracker' ? ' active' : '') + '" onclick="flBonusSub(\'bonusTracker\')">Bonus Overall Tracker</button>' +
+    '<span style="color:var(--text-muted);font-size:12px;font-weight:700;margin:0 4px 0 8px;">Not Received:</span>' +
+    FL_BONUS_SUBS_.slice(1).map(function (x) {
+      return '<button type="button" class="pill' + (sub === x[0] ? ' active' : '') + '" onclick="flBonusSub(\'' + x[0] + '\')">' + x[1] + '</button>';
+    }).join('') + '</div>';
+  var bodyId = sub === 'bonusTracker' ? 'bonusTrackerOutput' : ('missing' + sub.replace('missing', '') + 'Output');
+  grid.innerHTML = '<div class="po-wide po-tile">' + pills +
+    '<h3 class="po-title" style="margin-top:4px;">' + escapeHtml(FL_BONUS_TITLES_[sub] || 'Bonus Tracker') + '</h3>' +
+    '<div id="' + bodyId + '" style="color:var(--text-muted);">Loading data...</div></div>';
+  if (!cachedChainData) return;
+  if (sub === 'bonusTracker') {
+    if (typeof renderBonusTracker === 'function') renderBonusTracker(cachedChainData);
+  } else {
+    populateMilestoneSubTab(sub.replace('missing', ''));
+  }
+}
+
+function flLoadBonuses_(force) {
+  flRenderBonusPanel_();
+  if (!force && cachedChainData) return;
+  if (!SESSION.token) return;
+  var sub = FL.bonusSub || 'bonusTracker';
+  var bodyId = sub === 'bonusTracker' ? 'bonusTrackerOutput' : ('missing' + sub.replace('missing', '') + 'Output');
+  var el = document.getElementById(bodyId);
+  if (el) el.innerHTML = '<div class="loading">Loading bonus data...</div>';
+  gs_('getChainDataOverview', SESSION.token)
+    .then(function (res) {
+      cachedChainData = typeof res === 'string' ? JSON.parse(res) : res;
+      if (typeof renderFilteredChainData === 'function') renderFilteredChainData();
+      if (FL.tab === 'bonuses') flRenderBonusPanel_();
+    })
+    .catch(function (er) {
+      if (FL.tab === 'bonuses') {
+        var b = document.getElementById(bodyId);
+        if (b) b.innerHTML = errBox_(er);
+      }
+    });
+}
+
 cwMount_ = function () {
   var g = document.getElementById('factionLiveGrid'); if (!g) return;
+  g.innerHTML = '';
   var box = document.createElement('div');
   box.id = 'cwBox'; box.className = 'po-wide po-tile';
-  var anchor = g.querySelector('#chainAlertBox') || g.children[1];
-  if (anchor) anchor.insertAdjacentElement('afterend', box); else g.appendChild(box);
+  g.appendChild(box);
   if (CW.data) cwRender_(); else box.innerHTML = '<h3 class="po-title">Chain watch</h3><div class="loading">Loading...</div>';
   cwLoad_(false);
   if (!CW.timer) CW.timer = setInterval(function () {
@@ -8805,6 +8794,33 @@ cwMount_ = function () {
     cwLoad_(true);
   }, 30000);
 };
+
+(function () {
+  var _rf = renderFilteredChainData;
+  renderFilteredChainData = function () {
+    _rf();
+    if (FL.tab === 'bonuses' && cachedChainData) flRenderBonusPanel_();
+  };
+  var _lf2 = loadFaction;
+  loadFaction = function (force) {
+    var tab = FL.tab;
+    if (tab !== 'bonuses' && tab !== 'watch' && tab !== 'schedule') { _lf2(force); return; }
+    var grid = document.getElementById('factionLiveGrid');
+    if (!grid || !SESSION.token) return;
+    if (!document.getElementById('flTabs').children.length) buildPills('flTabs', FL_TABS, FL.tab, 'flTab');
+    stopFlTick();
+    if (SCH.tick) { clearInterval(SCH.tick); SCH.tick = null; }
+    if (tab === 'bonuses') {
+      flLoadBonuses_(!!force);
+    } else if (tab === 'watch') {
+      cwMount_();
+    } else if (tab === 'schedule') {
+      grid.innerHTML = schHtml_();
+      schTick_();
+      SCH.tick = setInterval(schTick_, 1000);
+    }
+  };
+})();
 
 /* ===== Chain alerts: also keep the toggle in the top banner ===== */
 initAlertBtn_ = function () {
