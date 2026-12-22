@@ -64,7 +64,7 @@
     var payload = buildPayload(action, rawArgs);
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timerId = controller
-      ? window.setTimeout(function () { controller.abort(); }, 20000)
+      ? window.setTimeout(function () { controller.abort(); }, 60000)
       : null;
 
     var clearTimer = function () {
@@ -127,7 +127,7 @@
         clearTimer();
         var isTimeout = err && err.name === 'AbortError';
         var errorObj = isTimeout
-          ? new Error('Timed out waiting for Apps Script (20s). Check your /exec URL and deployment access ("Anyone").')
+          ? new Error('Timed out waiting for Apps Script (60s). Heavy tabs like Overview or Faction Goal can take longer on a cold cache — please try Refresh again.')
           : (err instanceof Error ? err : new Error(String(err || 'Request failed.')));
         notifyParent('error', errorObj.message);
         if (typeof onFailure === 'function') {
