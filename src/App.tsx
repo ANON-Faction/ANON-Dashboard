@@ -4,6 +4,8 @@ import { getEnvApiUrl, validateAppsScriptUrl } from './lib/api';
 import { BrandLogo } from './components/ui/Primitives';
 import { BackendSetupView } from './components/views/BackendSetupView';
 
+declare const __BUILD_TS__: string;
+
 declare global {
   interface Window {
     __ANON_APPS_SCRIPT_URL__?: string;
@@ -39,7 +41,7 @@ export default function App() {
     };
   }, []);
 
-  const dashboardSrc = `${import.meta.env.BASE_URL}dashboard.html`;
+  const dashboardSrc = `${import.meta.env.BASE_URL}dashboard.html?v=${__BUILD_TS__}`;
 
   const handleDraftChange = (value: string) => {
     setDraftUrl(value);

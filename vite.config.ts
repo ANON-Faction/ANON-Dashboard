@@ -7,6 +7,9 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: process.env.VITE_BASE_PATH || '/',
+    define: {
+      __BUILD_TS__: JSON.stringify(Date.now().toString(36)),
+    },
     plugins: [
       react(),
       tailwindcss(),
